@@ -1,4 +1,4 @@
-<div @click.away="openEditModal = false"
+<div @click.away="openAddModal = false"
     x-show="openAddModal"
     x-transition
     class="fixed inset-0 bg-black/40 flex items-center justify-center z-50"

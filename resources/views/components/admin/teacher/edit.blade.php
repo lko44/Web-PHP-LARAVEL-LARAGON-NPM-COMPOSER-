@@ -1,5 +1,5 @@
 <!-- MODAL EDIT TEACHER -->
-<div
+<div @click.away="openEditModal = false"
     x-cloak
     x-show="openEditModal"
     x-transition.opacity

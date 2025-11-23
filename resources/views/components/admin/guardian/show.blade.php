@@ -1,6 +1,6 @@
-   <x-slot:judul>Guardian Details</x-slot:judul>
 
-    <div class="p-6 max-w-lg mx-auto">
+    <div @click.away="openShowModal = false"
+     class="p-6 max-w-lg mx-auto">
 
         <h2 class="text-xl font-bold mb-4">Guardian Detail</h2>
 

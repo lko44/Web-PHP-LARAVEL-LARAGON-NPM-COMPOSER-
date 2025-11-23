@@ -1,5 +1,6 @@
 <form action="{{ route('classrooms.store') }}" method="POST" class="space-y-4">
     @csrf
+    <div @click.away="openAddModal = false">
     <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
         Add Classroom
     </h3>
@@ -17,5 +18,6 @@
                 class="px-4 py-2 bg-blue-700 text-white rounded-md hover:bg-blue-800">
             Save
         </button>
+    </div>
     </div>
 </form>
