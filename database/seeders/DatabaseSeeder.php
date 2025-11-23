@@ -3,30 +3,24 @@
 namespace Database\Seeders;
 
 use App\Models\Classroom;
-use App\Models\Guardian;
-use App\Models\Subject;
-use App\Models\Teacher;
-use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Student;
+use App\Models\User;
+use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        Teacher::factory()->count(10)->create();
+        $classrooms = Classroom::factory(4)->create();
+
+        Student::factory(20)->make()->each(function ($student) use ($classrooms) {
+            $student->classroom_id = $classrooms->random()->id;
+            $student->save();
+        });
 
         User::factory()->create([
-            "name" => "Admin",
-            "email" => "",
+            'name' => 'Admin',
+            'email' => 'Default@gmail.com',
         ]);
-
-        Subject:: factory(4)
-        ->hasTeacher(1)
-        ->create();
     }
 }

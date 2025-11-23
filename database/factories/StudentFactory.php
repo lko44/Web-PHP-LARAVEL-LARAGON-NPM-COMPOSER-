@@ -20,7 +20,7 @@ class StudentFactory extends Factory
         return [
             'name' => $this->faker->name(),
             'Birthday' => $this->faker->date('Y-m-d', '2010-12-31'), // random date before 2010
-            'classroom_id' => Classroom::factory(),
+            'classroom_id' => Classroom::inRandomOrder()->first()?->id, // gunakan classroom yang sudah ada
             'email' => $this->faker->unique()->safeEmail(),
             'adress' => $this->faker->city(),
             // 'Grade' => $this->faker->randomElement([

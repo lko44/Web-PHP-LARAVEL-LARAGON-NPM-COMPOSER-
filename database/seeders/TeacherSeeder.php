@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Subject;
 use App\Models\Teacher;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -18,7 +19,11 @@ class TeacherSeeder extends Seeder
 
         User::factory()->create([
             "name" => "Admin",
-            "email" => "Default@gmail.com",
+            "email" => "",
         ]);
+
+        Subject:: factory(4)
+        ->hasTeacher(1)
+        ->create();
     }
 }

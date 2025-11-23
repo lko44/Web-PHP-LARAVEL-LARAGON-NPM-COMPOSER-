@@ -13,7 +13,7 @@ class StudentSeeder extends Seeder
 {
     public function run(): void
     {
-        Student::factory()->count(100)->create();
+        Student::factory()->count(10)->create();
 
         User::factory()->create([
             "name" => "Admin",

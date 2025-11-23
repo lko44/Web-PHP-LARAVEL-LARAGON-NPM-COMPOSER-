@@ -12,8 +12,6 @@ class StudentsController extends Controller
      */
     public function index()
     {
-
-        $students = Student::all();
         // $students = [
         //    [
         //     "id"=> 1,
@@ -54,6 +52,7 @@ class StudentsController extends Controller
         //    ]
         // ];
 
+        $students = Student::with('classroom')->get();
         return view(
             'students',
             ['title' => 'students',
