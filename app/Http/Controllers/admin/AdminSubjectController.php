@@ -11,11 +11,20 @@ class AdminSubjectController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
+        $search = $request->search;
+
+        $subjects = Subject::when($search, function ($query) use ($search) {
+            $query->where('name', 'like', "%{$search}%")
+                ->orWhere('description', 'like', "%{$search}%");
+        })
+        ->paginate(3)
+        ->withQueryString();
+
         return view('components.admin.subject.index', [
             'title' => 'Subject List',
-            'subjects' => Subject::all(),
+            'subjects' => $subjects,
         ]);
     }
 
@@ -68,10 +77,15 @@ class AdminSubjectController extends Controller
     {
         $subject = Subject::findOrFail($id);
 
-        $subject->update($request->only('name', 'description'));
+        $validated = $request->validate([
+            'name' => 'required',
+        ]);
 
-        return back()->with('success', 'Updated!');
+        $subject->update($validated);
+
+        return back()->with('success', 'Subject updated!');
     }
+
 
     /**
      * Remove the specified resource from storage.

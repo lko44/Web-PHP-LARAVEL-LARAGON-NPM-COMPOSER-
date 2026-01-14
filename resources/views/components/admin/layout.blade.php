@@ -6,50 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="//unpkg.com/alpinejs" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
-    <script>
-        function studentCrud() {
-            return {
-                openAddModal: false,
-                openEditModal: false,
-                openShowModal: false,
-                openDeleteModal: false,
-
-                deleteUrl: '',
-                editUrl: '',
-                showUrl: '',
-
-                editData: {},
-                viewData: {},
-
-                // SHOW
-                show(id) {
-                    fetch(`/students/${id}`)
-                        .then(res => res.json())
-                        .then(data => {
-                            this.viewData = data;
-                            this.openShowModal = true;
-                        });
-                },
-
-                // EDIT
-                edit(id) {
-                    fetch(`/students/${id}`)
-                        .then(res => res.json())
-                        .then(data => {
-                            this.editData = data;
-                            this.editUrl = `/students/${id}`;
-                            this.openEditModal = true;
-                        });
-                },
-
-                // DELETE
-                openDelete(url) {
-                    this.deleteUrl = url;
-                    this.openDeleteModal = true;
-                }
-            }
-        }
-    </script>
 
 
     <title>{{ $title ?? 'Dashboard' }}</title>

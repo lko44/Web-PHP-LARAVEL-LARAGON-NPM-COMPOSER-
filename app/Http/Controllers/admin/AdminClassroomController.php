@@ -11,13 +11,20 @@ class AdminClassroomController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $classrooms = Classroom::with('students')->get();
+        $search = $request->search;
+
+        $classrooms = Classroom::with('students')
+            ->when($search, function ($query) use ($search) {
+                $query->where('name', 'like', "%{$search}%");
+            })
+            ->paginate(3)
+            ->withQueryString();
 
         return view('components.admin.classroom.index', [
-            'title' => 'Classroom',
-            'classrooms' => $classrooms
+            'title' => 'Classroom List',
+            'classrooms' => $classrooms,
         ]);
     }
 
@@ -64,15 +71,17 @@ class AdminClassroomController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $classroom = Classroom::findOrFail($id);
+
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
+            'name' => 'required',
         ]);
 
-        $classroom = Classroom::findOrFail($id);
         $classroom->update($validated);
 
-        return redirect()->route('admin.classroom.index')->with('success', 'Classroom updated successfully.');
+        return back()->with('success', 'Classroom updated!');
     }
+
 
 
     /**
@@ -80,10 +89,7 @@ class AdminClassroomController extends Controller
      */
     public function destroy($id)
     {
-        $classroom = Classroom::findOrFail($id);
-        $classroom->delete();
 
-        return redirect()->route('admin.classroom.index')->with('success', 'Classroom deleted successfully.');
     }
 
 

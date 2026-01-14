@@ -12,15 +12,27 @@ class AdminTeacherController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $teachers = Teacher::with('subjects')->get();
-          $subjects = Subject::all();
+        $search = $request->search;
+
+        $teachers = Teacher::with('subjects')
+            ->when($search, function ($query) use ($search) {
+                $query->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhereHas('subjects', function ($q) use ($search) {
+                        $q->where('name', 'like', "%{$search}%");
+                    });
+            })
+            ->paginate(3)
+            ->withQueryString();
+
+        $subjects = Subject::doesntHave('teacher')->get();
+
         return view('components.admin.teacher.index', [
             'title' => 'Teacher List',
             'teachers' => $teachers,
-            'subjects' => $subjects
-            
+            'subjects' => $subjects,
         ]);
     }
 
@@ -29,7 +41,7 @@ class AdminTeacherController extends Controller
      */
     public function create()
     {
-        $subjects = Subject::all();
+        $subjects = Subject::doesntHave('teacher')->get();
         return view('components.admin.teacher.create', compact('subjects'));
     }
 
@@ -38,17 +50,19 @@ class AdminTeacherController extends Controller
      */
     public function store(Request $request)
     {
-        Teacher::create([
-            'name' => $request->name,
-            'subject_id' => $request->subject_id,
-            'phone' => $request->phone,
-            'email' => $request->email,
-            'adress' => $request->adress, // sesuai database yg typo
+        $validated = $request->validate([
+            'name' => 'required',
+            'subject_id' => 'required',
+            'phone' => 'required',
+            'email' => 'required|email|unique:teachers,email',
+            'adress' => 'required',
         ]);
 
+        Teacher::create($validated);
 
-        return redirect()->route('admin.teacher.index');
+        return back()->with('success', 'Teacher added!');
     }
+
 
 
     /**
@@ -66,10 +80,15 @@ class AdminTeacherController extends Controller
      */
     public function edit($id)
     {
-        $teacher = Teacher::findOrFail($id);
-        $subjects = Subject::all();
+        $teacher = Teacher::with('subject')->findOrFail($id);
+
+        $subjects = Subject::whereDoesntHave('teacher')
+            ->orWhere('id', $teacher->subject_id)
+            ->get();
+
         return view('components.admin.teacher.edit', compact('teacher', 'subjects'));
     }
+
 
     /**
      * Update the specified resource in storage.
@@ -78,18 +97,20 @@ class AdminTeacherController extends Controller
     {
         $teacher = Teacher::findOrFail($id);
 
-
-        $teacher->update([
-            'name' => $request->name,
-            'subject_id' => $request->subject_id,
-            'phone' => $request->phone,
-            'email' => $request->email,
-            'adress' => $request->adress,
+        $validated = $request->validate([
+            'name' => 'required',
+            'email' => 'required|email|unique:teachers,email,' . $id,
+            'phone' => 'required',
+            'adress' => 'required',
+            'subject_id' => 'required|unique:teachers,subject_id,' . $id,
         ]);
 
 
-        return redirect()->route('admin.teacher.index');
+        $teacher->update($validated);
+
+        return redirect()->back()->with('success', 'Teacher updated successfully!');
     }
+
 
     /**
      * Remove the specified resource from storage.

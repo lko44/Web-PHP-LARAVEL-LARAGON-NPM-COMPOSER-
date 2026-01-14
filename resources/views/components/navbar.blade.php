@@ -20,6 +20,7 @@
             <x-nav-link href="/classroom" :active="request()->is('classroom')">classroom</x-nav-link>
             <x-nav-link href="/teacher" :active="request()->is('teacher')">Teacher</x-nav-link>
             <x-nav-link href="/subject" :active="request()->is('subject')">Subject</x-nav-link>
+            <x-nav-link href="/" :active="request()->is('/')">Login</x-nav-link>
 
           </div>
         </div>

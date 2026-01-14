@@ -1,14 +1,14 @@
 <!-- SHOW TEACHER MODAL -->
-<div @click.away="openEditModal = false"
+<div 
     x-cloak
     x-show="openShowModal"
     x-transition.opacity
     class="fixed inset-0 flex items-center justify-center bg-black/50 z-50"
 >
-    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg w-full max-w-md p-6 relative">
+    <div @click.away="openShowModal = false" class="bg-white dark:bg-gray-800 rounded-xl shadow-lg w-full max-w-md p-6 relative">
 
         <!-- Close Button -->
-        <button @click="openShowModal = false"
+        <button 
             class="absolute top-3 right-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
             ✕
         </button>

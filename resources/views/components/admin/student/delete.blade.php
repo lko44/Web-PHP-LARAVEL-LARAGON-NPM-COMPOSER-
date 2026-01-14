@@ -1,5 +1,5 @@
 <div x-show="openDeleteModal" x-transition class="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
-    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg w-full max-w-md p-6 relative">
+    <div @click.away="openDeleteModal = false" class="bg-white dark:bg-gray-800 rounded-xl shadow-lg w-full max-w-md p-6 relative">
         <button @click="openDeleteModal = false"
             class="absolute top-2 right-3 text-gray-400 hover:text-gray-600">✕</button>
 

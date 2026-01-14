@@ -1,10 +1,10 @@
-<div @click.away="openAddModal = false"
+<div 
     x-show="openAddModal"
     x-transition
     class="fixed inset-0 bg-black/40 flex items-center justify-center z-50"
     style="display: none;"
 >
-    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg w-full max-w-md">
+    <div @click.away="openAddModal = false" class="bg-white dark:bg-gray-800 p-6 rounded-lg w-full max-w-md">
         
         <h2 class="text-xl font-bold mb-4">Add Subject</h2>
 

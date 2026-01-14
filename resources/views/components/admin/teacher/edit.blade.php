@@ -1,11 +1,8 @@
 <!-- MODAL EDIT TEACHER -->
-<div @click.away="openEditModal = false"
-    x-cloak
-    x-show="openEditModal"
-    x-transition.opacity
-    class="fixed inset-0 flex items-center justify-center bg-black/50 z-50"
->
-    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg w-full max-w-md p-6 relative">
+<div x-cloak x-show="openEditModal" x-transition.opacity
+    class="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
+    <div @click.away="openEditModal = false"
+        class="bg-white dark:bg-gray-800 rounded-xl shadow-lg w-full max-w-md p-6 relative">
 
         <!-- Close Button -->
         <button @click="openEditModal = false"
@@ -21,45 +18,44 @@
 
             <div class="mb-3">
                 <label class="block mb-1 font-medium">Name</label>
-                <input type="text" x-model="editName" name="name"
+                <input type="text" x-model="editName" name="name" required
                     class="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:text-white">
             </div>
 
             <div class="mb-3">
                 <label class="block mb-1 font-medium">Email</label>
-                <input type="email" x-model="editEmail" name="email"
+                <input type="email" x-model="editEmail" name="email" required
                     class="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:text-white">
             </div>
 
             <div class="mb-3">
                 <label class="block mb-1 font-medium">Phone</label>
-                <input type="text" x-model="editPhone" name="phone"
+                <input type="text" x-model="editPhone" name="phone" required
                     class="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:text-white">
             </div>
-            
+
             <div class="mb-3">
                 <label class="block mb-1 font-medium">Address</label>
-                <input type="text" x-model="editAddress" name="adress"
+                <input type="text" x-model="editAddress" name="adress" required
                     class="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:text-white">
             </div>
-            
-            <div class="mb-3">
-                <label class="block mb-1 font-medium">Subject</label>
-                <select x-model="editSubject" name="subject_id"
-                    class="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:text-white">
-                    @foreach ($subjects as $subject)
-                        <option value="{{ $subject->id }}">{{ $subject->name }}</option>
-                    @endforeach
-                </select>
-            </div>
-            
+
+            <select name="subject_id" required
+                class="w-full px-3 py-2 border rounded-lg dark:bg-gray-700 dark:text-white">
+                @foreach ($subjects as $subject)
+                    <option value="{{ $subject->id }}" {{ isset($teacher) && $teacher->subject_id == $subject->id ? 'selected' : '' }}>
+                        {{ $subject->name }}
+                    </option>
+                @endforeach
+            </select>
+
+
 
             <button type="submit"
-                :disabled="!editName || !editEmail || !editPhone || !editSubject"
                 class="mt-4 w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed">
                 Save Changes
             </button>
-            
+
         </form>
 
     </div>

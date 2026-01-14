@@ -1,4 +1,4 @@
-<div>
+<div @click.away="openShowModal = false">
     <h2 class="text-xl font-bold mb-4">Student Details</h2>
 
     <p class="text-gray-700 dark:text-gray-300 mb-2">

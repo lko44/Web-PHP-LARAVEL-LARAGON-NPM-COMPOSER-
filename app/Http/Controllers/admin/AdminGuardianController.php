@@ -11,12 +11,22 @@ class AdminGuardianController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $guardian = Guardian::all();
+        $search = $request->search;
+
+        $guardians = Guardian::when($search, function ($query) use ($search) {
+            $query->where('name', 'like', "%{$search}%")
+                ->orWhere('Job', 'like', "%{$search}%")
+                ->orWhere('Phone', 'like', "%{$search}%")
+                ->orWhere('email', 'like', "%{$search}%");
+        })
+        ->paginate(3)
+        ->withQueryString();
+
         return view('components.admin.guardian.index', [
-            'title' => 'Guardian',
-            'guardian' => $guardian
+            'title' => 'Guardian List',
+            'guardian' => $guardians,
         ]);
 
     }
@@ -35,15 +45,18 @@ class AdminGuardianController extends Controller
      */
     public function store(Request $request)
     {
-        Guardian::create([
-            'name' => $request->name,
-            'Job' => $request->job,
-            'Phone' => $request->phone,
-            'email' => $request->email,
+        $validated = $request->validate([
+            'name' => 'required',
+            'Job' => 'required',
+            'Phone' => 'required',
+            'email' => 'required|email|unique:guardians,email',
         ]);
 
-        return redirect()->back()->with('success', 'Guardian added');
+        Guardian::create($validated);
+
+        return redirect()->back()->with('success', 'Guardian added!');
     }
+
 
 
 
@@ -72,17 +85,20 @@ class AdminGuardianController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $guardian = Guardian::findOrFail($id);
+
         $validated = $request->validate([
             'name' => 'required',
             'Job' => 'required',
             'Phone' => 'required',
-            'email' => 'required|email',
+            'email' => 'required|email|unique:guardians,email,' . $id,
         ]);
 
-        Guardian::findOrFail($id)->update($validated);
+        $guardian->update($validated);
 
-        return redirect()->route('admin.guardian.index')->with('success', 'Guardian updated!');
+        return back()->with('success', 'Guardian updated!');
     }
+
 
 
     /**

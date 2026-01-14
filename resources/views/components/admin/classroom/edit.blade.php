@@ -24,6 +24,7 @@
                 type="text" 
                 x-model="editName"
                 name="name"
+                required
                 class="w-full p-2 border rounded-lg dark:bg-gray-700 dark:text-gray-200"
             >
 

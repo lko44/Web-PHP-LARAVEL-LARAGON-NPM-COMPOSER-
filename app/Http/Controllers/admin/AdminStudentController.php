@@ -12,9 +12,23 @@ class AdminStudentController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $students = Student::with('classroom')->get();
+        $search = $request->search;
+
+        $students = Student::with('classroom')
+            ->when($search, function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%")
+                        ->orWhereHas('classroom', function ($qc) use ($search) {
+                            $qc->where('name', 'like', "%{$search}%");
+                        });
+                });
+            })
+            ->paginate(3)
+            ->withQueryString();
+
         $classrooms = Classroom::all();
 
         return view('components.admin.student.index', [
@@ -23,6 +37,7 @@ class AdminStudentController extends Controller
             'classrooms' => $classrooms,
         ]);
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -37,16 +52,19 @@ class AdminStudentController extends Controller
      */
     public function store(Request $r)
     {
-        Student::create([
-            'name' => $r->name,
-            'email' => $r->email,
-            'classroom_id' => $r->classroom_id,
-            'adress' => $r->adress,
-            'Birthday' => $r->Birthday,
+        $validated = $r->validate([
+            'name' => 'required',
+            'email' => 'required|email|unique:students,email',
+            'classroom_id' => 'required',
+            'adress' => 'required',
+            'Birthday' => 'required|date',
         ]);
 
-        return back();
+        Student::create($validated);
+
+        return back()->with('success', 'Student added!');
     }
+
 
 
 
@@ -78,16 +96,19 @@ class AdminStudentController extends Controller
     {
         $student = Student::findOrFail($id);
 
-        $student->update([
-            'name' => $request->name,
-            'email' => $request->email,
-            'classroom_id' => $request->classroom_id,
-            'adress' => $request->address,   // FIXED
-            'Birthday' => $request->Birthday,
+        $validated = $request->validate([
+            'name' => 'required',
+            'email' => 'required|email|unique:students,email,' . $id,
+            'classroom_id' => 'required',
+            'adress' => 'required',
+            'Birthday' => 'required|date',
         ]);
 
-        return redirect()->route('students.index');
+        $student->update($validated);
+
+        return redirect()->back()->with('success', 'Student updated successfully!');
     }
+
 
 
 

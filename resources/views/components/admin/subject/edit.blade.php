@@ -18,7 +18,7 @@
 
             <div>
                 <label class="font-medium">Description</label>
-                <textarea name="description" x-model="editDescription" class="w-full border p-2 rounded"></textarea>
+                <textarea name="description" x-model="editDescription" required class="w-full border p-2 rounded"></textarea>
             </div>
 
             <button class="px-4 py-2 bg-blue-600 text-white rounded">Update</button>

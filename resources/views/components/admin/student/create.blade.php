@@ -4,7 +4,7 @@
         Add Student
     </h3>
 
-    <div class="grid gap-4 sm:grid-cols-1">
+    <div @click.away="openAddModal = false" class="grid gap-4 sm:grid-cols-1">
         <div>
             <label for="name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                 Name
