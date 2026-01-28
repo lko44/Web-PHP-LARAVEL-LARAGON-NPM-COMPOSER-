@@ -11,16 +11,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $classrooms = Classroom::factory(4)->create();
-
-        Student::factory(20)->make()->each(function ($student) use ($classrooms) {
-            $student->classroom_id = $classrooms->random()->id;
-            $student->save();
-        });
-
-        User::factory()->create([
-            'name' => 'Admin',
-            'email' => 'Default@gmail.com',
+        $this->call([
+            UserSeeder::class,
         ]);
     }
 }

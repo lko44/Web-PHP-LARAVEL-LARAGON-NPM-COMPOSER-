@@ -21,7 +21,7 @@ class AdminGuardianController extends Controller
                 ->orWhere('Phone', 'like', "%{$search}%")
                 ->orWhere('email', 'like', "%{$search}%");
         })
-        ->paginate(3)
+        ->paginate()
         ->withQueryString();
 
         return view('components.admin.guardian.index', [
@@ -48,7 +48,7 @@ class AdminGuardianController extends Controller
         $validated = $request->validate([
             'name' => 'required',
             'Job' => 'required',
-            'Phone' => 'required',
+            'phone' => 'required',
             'email' => 'required|email|unique:guardians,email',
         ]);
 

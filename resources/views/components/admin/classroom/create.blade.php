@@ -1,4 +1,4 @@
-<form action="{{ route('classrooms.store') }}" method="POST" class="space-y-4">
+<form action="{{ route('admin.classroom.store') }}" method="POST" class="space-y-4">
     @csrf
     <div @click.away="openAddModal = false">
     <h3 class="text-lg font-semibold text-gray-900 dark:text-white">

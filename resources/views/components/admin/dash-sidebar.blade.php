@@ -22,7 +22,7 @@
         </form>
 
         <ul class="space-y-2">
-            <x-admin.nav-link href="/admin-home" :active="request()->is('home')">Home</x-admin.nav-link>
+            <x-admin.nav-link href="/admin/home" :active="request()->is('home')">Home</x-admin.nav-link>
             <x-admin.nav-link href="/admin/contact" :active="request()->is('contact')">Contact</x-admin.nav-link>
             <x-admin.nav-link href="/admin/profile" :active="request()->is('profile')">Profile</x-admin.nav-link>
             <x-admin.nav-link href="/admin/student" :active="request()->is('students')">Students</x-admin.nav-link>

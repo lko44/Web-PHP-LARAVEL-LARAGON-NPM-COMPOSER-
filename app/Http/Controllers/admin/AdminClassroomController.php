@@ -19,7 +19,7 @@ class AdminClassroomController extends Controller
             ->when($search, function ($query) use ($search) {
                 $query->where('name', 'like', "%{$search}%");
             })
-            ->paginate(3)
+            ->paginate(1)
             ->withQueryString();
 
         return view('components.admin.classroom.index', [

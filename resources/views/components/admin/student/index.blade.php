@@ -46,10 +46,7 @@
 
 
                     <!-- Button Add -->
-                    <x-admin.admin-menu-table 
-                        buttonLabel="Add Student"
-                        onClick="openAddModal = true"
-                    />
+                    <x-admin.admin-menu-table buttonLabel="Add Student" onClick="openAddModal = true" />
 
                     <!-- Modal Add -->
                     <div x-show="openAddModal" x-transition
@@ -107,8 +104,8 @@
                                                     <!-- VIEW -->
                                                     <li>
                                                         <button @click="
-                                                                   loadStudent({{ $student->id }});
-                                                               "
+                                                                       loadStudent({{ $student->id }});
+                                                                   "
                                                             class="w-full text-left py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
                                                             View
                                                         </button>
@@ -118,13 +115,13 @@
                                                     <!-- EDIT -->
                                                     <li>
                                                         <button @click="
-                                                                   openEditModal = true;
-                                                                   editId = {{ $student->id }};
-                                                                   editName = '{{ $student->name }}';
-                                                                   editEmail = '{{ $student->email }}';
-                                                                   editAddress = '{{ $student->adress }}';
-                                                                   editBirthday = '{{ $student->Birthday }}';
-                                                               "
+                                                                       openEditModal = true;
+                                                                       editId = {{ $student->id }};
+                                                                       editName = '{{ $student->name }}';
+                                                                       editEmail = '{{ $student->email }}';
+                                                                       editAddress = '{{ $student->adress }}';
+                                                                       editBirthday = '{{ $student->Birthday }}';
+                                                                   "
                                                             class="w-full text-left py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
                                                             Edit
                                                         </button>
@@ -133,9 +130,9 @@
                                                     <!-- DELETE -->
                                                     <li>
                                                         <button @click="
-                                                                   deleteUrl = '{{ route('students.destroy', $student->id) }}';
-                                                                   openDeleteModal = true;
-                                                               "
+                                                                       deleteUrl = '{{ route('admin.student.destroy', $student->id) }}';
+                                                                       openDeleteModal = true;
+                                                                   "
                                                             class="w-full text-left py-2 px-4 text-red-600 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
                                                             Delete
                                                         </button>
@@ -150,8 +147,8 @@
                             </tbody>
                         </table>
                         <div class="p-4">
-    {{ $students->links() }}
-</div>
+                            {{ $students->links() }}
+                        </div>
 
                     </div>
 

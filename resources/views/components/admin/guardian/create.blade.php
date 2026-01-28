@@ -10,7 +10,7 @@
 
     <div>
         <label class="block font-medium">Job</label>
-        <input type="text" name="job" class="w-full border p-2 rounded" required>
+        <input type="text" name="Job" class="w-full border p-2 rounded" required>
     </div>
 
     <div>
@@ -23,7 +23,8 @@
         <input type="email" name="email" class="w-full border p-2 rounded">
     </div>
 
-    <button class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
-        Save
-    </button>
+    <div class="flex justify-end space-x-2">
+        <button type="submit" class="px-4 py-2 bg-blue-700 text-white rounded-md hover:bg-blue-800">
+            Save
+        </button>
 </form>

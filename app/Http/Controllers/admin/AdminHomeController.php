@@ -10,7 +10,7 @@ class AdminHomeController extends Controller
     public function index()
     {
         return view('components.admin.home', 
-        ['title' => 'Admin-Home']);
+        ['title' => 'Home']);
 
     }
 }

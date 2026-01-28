@@ -26,7 +26,7 @@ class AdminStudentController extends Controller
                         });
                 });
             })
-            ->paginate(3)
+            ->paginate(5)
             ->withQueryString();
 
         $classrooms = Classroom::all();
